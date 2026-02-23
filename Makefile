@@ -3,7 +3,7 @@
 # Variables
 VERSION_HASH := $(shell git rev-parse --short HEAD 2>/dev/null || echo "dev")
 VERSION := 1.0-$(VERSION_HASH)
-REGISTRY := artifactory.eng.sentinelone.tech/docker-sandbox/cls
+REGISTRY := your-registry.example.com/your-org
 BACKEND_IMAGE := $(REGISTRY)/yukon-graph-explorer-be:$(VERSION)
 FRONTEND_IMAGE := $(REGISTRY)/yukon-graph-explorer-fe:$(VERSION)
 PLATFORM := linux/amd64

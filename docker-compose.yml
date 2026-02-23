@@ -17,7 +17,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: ""
-        NPM_TOKEN: "${ARTIFACTORY_TOKEN}"
+        NPM_TOKEN: "${NPM_TOKEN}"
     container_name: graph-explorer-frontend
     ports:
       - "3000:80"

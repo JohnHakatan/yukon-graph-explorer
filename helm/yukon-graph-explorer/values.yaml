@@ -1,7 +1,7 @@
 # Default values for yukon-graph-explorer
 
 image:
-  registry: artifactory.eng.sentinelone.tech/docker-sandbox/cls
+  registry: your-registry.example.com/your-org
   tag: "latest"
   pullPolicy: Always
 
@@ -34,7 +34,7 @@ backend:
 frontend:
   replicaCount: 1
   port: 80
-  apiUrl: "https://yukon-graph-explorer.s1.guru"
+  apiUrl: "https://graph-explorer.example.com"
   resources:
     requests:
       memory: "64Mi"
@@ -57,20 +57,11 @@ frontend:
 
 ingress:
   enabled: true
-  hostname: yukon-graph-explorer.s1.guru
+  hostname: graph-explorer.example.com
   className: traefik-internal
   labels:
-    app.kubernetes.io/app-instance: yukon-graph-explorer
-    app.kubernetes.io/component: yukon-graph-explorer
-    app.kubernetes.io/feature: yukon-graph-explorer
     app.kubernetes.io/name: yukon-graph-explorer
-    app.kubernetes.io/product-line: infra
-    customer-facing: "false"
-    engineering-org: saas-platform
-    environment: int
-    owner: cls
-    product-org: cloud-security
-    service-repository: yukon-graph-explorer
+    app.kubernetes.io/component: yukon-graph-explorer
 
 traefik:
   enabled: true

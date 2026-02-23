@@ -6,8 +6,8 @@ COPY package.json ./
 
 RUN --mount=type=secret,id=npm-token \
     if [ -f /run/secrets/npm-token ]; then \
-      npm config set registry https://artifactory.eng.sentinelone.tech/artifactory/api/npm/npm-all/ && \
-      npm config set //artifactory.eng.sentinelone.tech/artifactory/api/npm/npm-all/:_authToken=$(cat /run/secrets/npm-token); \
+      npm config set registry https://your-registry.example.com/api/npm/npm-all/ && \
+      npm config set //your-registry.example.com/api/npm/npm-all/:_authToken=$(cat /run/secrets/npm-token); \
     fi && \
     npm install
 

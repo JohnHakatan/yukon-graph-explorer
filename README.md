@@ -1,12 +1,12 @@
 # Yukon Graph Explorer
 
-Interactive Gremlin query editor and graph visualization tool for SentinelOne.
+Interactive Gremlin query editor and graph visualization tool. Connect to any Gremlin-compatible graph database (JanusGraph, Neptune, CosmosDB, etc.) and explore your graph visually.
 
 ## Architecture
 
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS + Cytoscape.js + CodeMirror 6
 - **Backend**: Node.js + Express + TypeScript + Gremlin JS driver
-- **Deployment**: Helm chart for Yukon (K8s) with Traefik ingress
+- **Deployment**: Helm chart for Kubernetes with Traefik ingress
 
 ## Local Development (Manual Mode)
 
@@ -41,14 +41,14 @@ make dev
 
 Open http://localhost:5173 in your browser.
 
-### SentinelOne Artifactory (Internal Network)
+### Private npm Registry (Optional)
 
-If you're on the S1 network and need packages from Artifactory:
+If you use a private npm registry:
 
 ```bash
 cp .npmrc.example backend/.npmrc
 cp .npmrc.example frontend/.npmrc
-export ARTIFACTORY_TOKEN=<your-token>
+export NPM_TOKEN=<your-token>
 ```
 
 ## Docker Compose
@@ -61,19 +61,19 @@ docker-compose up --build
 # Backend:  http://localhost:3001
 ```
 
-For S1 Artifactory builds:
+With a private npm registry:
 
 ```bash
-export ARTIFACTORY_TOKEN=<your-token>
+export NPM_TOKEN=<your-token>
 docker-compose up --build
 ```
 
-## Yukon (K8s) Deployment
+## Kubernetes Deployment
 
 ### Build & Push Images
 
 ```bash
-export NPM_TOKEN=<your-artifactory-token>
+export NPM_TOKEN=<your-registry-token>
 make build          # Builds + pushes both images
 make build-backend  # Backend only
 make build-frontend # Frontend only

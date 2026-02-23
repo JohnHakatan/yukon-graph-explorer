@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 .npmrc
+package-lock.json
 *.log
 .DS_Store
 coverage/
