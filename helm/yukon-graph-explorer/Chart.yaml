@@ -1,0 +1,6 @@
+apiVersion: v2
+name: yukon-graph-explorer
+description: Yukon Graph Explorer - Interactive Gremlin query and graph visualization tool
+type: application
+version: 0.1.0
+appVersion: "1.0"

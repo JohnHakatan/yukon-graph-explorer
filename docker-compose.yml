@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: graph-explorer-backend
+    env_file:
+      - local.env
+    ports:
+      - "3001:3001"
+    networks:
+      - graph-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+        NPM_TOKEN: "${ARTIFACTORY_TOKEN}"
+    container_name: graph-explorer-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - graph-net
+
+networks:
+  graph-net:
+    driver: bridge

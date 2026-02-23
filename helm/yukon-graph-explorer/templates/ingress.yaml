@@ -1,0 +1,32 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: {{ .Values.ingress.hostname }}
+    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+  labels:
+    {{- range $key, $val := .Values.ingress.labels }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}
+  name: yukon-graph-explorer-private
+spec:
+  rules:
+  - host: {{ .Values.ingress.hostname }}
+    http:
+      paths:
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: graph-explorer-backend
+            port:
+              number: {{ .Values.backend.port }}
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: graph-explorer-frontend
+            port:
+              number: {{ .Values.frontend.port }}
+{{- end }}

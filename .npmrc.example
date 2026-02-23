@@ -1,0 +1,6 @@
+registry=https://artifactory.eng.sentinelone.tech/artifactory/api/npm/npm-all/
+
+# Use your Artifactory token from the environment (preferred)
+# Export it in your shell, e.g. in ~/.zshrc:
+#   export ARTIFACTORY_TOKEN=...
+//artifactory.eng.sentinelone.tech/artifactory/api/npm/npm-all/:_authToken=${ARTIFACTORY_TOKEN}

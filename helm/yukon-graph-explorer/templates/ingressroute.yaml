@@ -1,0 +1,85 @@
+{{- if .Values.traefik.enabled }}
+{{- if .Values.traefik.httpsRedirect }}
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+  labels:
+    {{- range $key, $val := .Values.ingress.labels }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}
+    app.kubernetes.io/component-key: middlewares
+  name: yukon-graph-explorer-https-only
+spec:
+  redirectScheme:
+    permanent: true
+    scheme: https
+{{- end }}
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+  labels:
+    {{- range $key, $val := .Values.ingress.labels }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}
+    app.kubernetes.io/component-key: ingress
+  name: yukon-graph-explorer-private-http
+spec:
+  entryPoints:
+  - http
+  routes:
+  - kind: Rule
+    match: Host(`{{ .Values.ingress.hostname }}`) && PathPrefix(`/`)
+    {{- if .Values.traefik.httpsRedirect }}
+    middlewares:
+    - name: yukon-graph-explorer-https-only
+    {{- end }}
+    services:
+    - name: graph-explorer-frontend
+      port: {{ .Values.frontend.port }}
+      scheme: http
+  - kind: Rule
+    match: Host(`{{ .Values.ingress.hostname }}`) && PathPrefix(`/api`)
+    {{- if .Values.traefik.httpsRedirect }}
+    middlewares:
+    - name: yukon-graph-explorer-https-only
+    {{- end }}
+    services:
+    - name: graph-explorer-backend
+      port: {{ .Values.backend.port }}
+      scheme: http
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+  labels:
+    {{- range $key, $val := .Values.ingress.labels }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}
+    app.kubernetes.io/component-key: ingress
+  name: yukon-graph-explorer-private-https
+spec:
+  entryPoints:
+  - https
+  routes:
+  - kind: Rule
+    match: Host(`{{ .Values.ingress.hostname }}`) && PathPrefix(`/`)
+    services:
+    - name: graph-explorer-frontend
+      port: {{ .Values.frontend.port }}
+      scheme: http
+  - kind: Rule
+    match: Host(`{{ .Values.ingress.hostname }}`) && PathPrefix(`/api`)
+    services:
+    - name: graph-explorer-backend
+      port: {{ .Values.backend.port }}
+      scheme: http
+  tls: {}
+{{- end }}

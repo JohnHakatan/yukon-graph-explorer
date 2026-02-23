@@ -1,0 +1,77 @@
+# Default values for yukon-graph-explorer
+
+image:
+  registry: artifactory.eng.sentinelone.tech/docker-sandbox/cls
+  tag: "latest"
+  pullPolicy: Always
+
+backend:
+  replicaCount: 1
+  port: 3001
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+  livenessProbe:
+    path: /api/health
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readinessProbe:
+    path: /api/health
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+  env:
+    GREMLIN_HOST: "localhost"
+    GREMLIN_PORT: "8182"
+
+frontend:
+  replicaCount: 1
+  port: 80
+  apiUrl: "https://yukon-graph-explorer.s1.guru"
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "50m"
+    limits:
+      memory: "128Mi"
+      cpu: "200m"
+  livenessProbe:
+    path: /
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  readinessProbe:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+ingress:
+  enabled: true
+  hostname: yukon-graph-explorer.s1.guru
+  className: traefik-internal
+  labels:
+    app.kubernetes.io/app-instance: yukon-graph-explorer
+    app.kubernetes.io/component: yukon-graph-explorer
+    app.kubernetes.io/feature: yukon-graph-explorer
+    app.kubernetes.io/name: yukon-graph-explorer
+    app.kubernetes.io/product-line: infra
+    customer-facing: "false"
+    engineering-org: saas-platform
+    environment: int
+    owner: cls
+    product-org: cloud-security
+    service-repository: yukon-graph-explorer
+
+traefik:
+  enabled: true
+  httpsRedirect: true

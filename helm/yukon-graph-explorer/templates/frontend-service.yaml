@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: graph-explorer-frontend
+  labels:
+    {{- include "yukon-graph-explorer.labels" . | nindent 4 }}
+    component: frontend
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+    external-dns.alpha.kubernetes.io/hostname: {{ .Values.ingress.hostname }}
+spec:
+  type: ClusterIP
+  ports:
+  - port: {{ .Values.frontend.port }}
+    targetPort: {{ .Values.frontend.port }}
+    protocol: TCP
+    name: http
+  selector:
+    {{- include "yukon-graph-explorer.labels" . | nindent 4 }}
+    component: frontend
